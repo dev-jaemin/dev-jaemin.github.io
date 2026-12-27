@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jenkins OS 업그레이드 및 상용 정기 작업 이관 | 김재민</title>
+  <meta name="description" content="빌드·배포와 예약 실행을 유지하면서 Jenkins 실행 환경을 단계적으로 바꿨습니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Jenkins OS 업그레이드 및 상용 정기 작업 이관 | 김재민">
+  <meta property="og:description" content="빌드·배포와 예약 실행을 유지하면서 Jenkins 실행 환경을 단계적으로 바꿨습니다.">
+  <meta property="og:url" content="https://dev-jaemin.github.io/projects/jenkins-migration/">
+  <link rel="canonical" href="https://dev-jaemin.github.io/projects/jenkins-migration/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/"><span class="monogram" aria-hidden="true">JK</span> 김재민</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/#featured">대표 사례</a>
+        <a href="/#career">경력</a>
+        <a href="/#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap detail-main" id="main" tabindex="-1">
+    <article class="reading">
+      <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      <header class="article-header">
+        <p class="project-meta">여기어때컴퍼니</p>
+        <h1>Jenkins OS 업그레이드 및 상용 정기 작업 이관</h1>
+        <p class="article-lead">빌드·배포와 예약 실행을 유지하면서 Jenkins 실행 환경을 단계적으로 바꿨습니다.</p>
+        <dl class="article-meta">
+          <div><dt>기간</dt><dd>2026.10–2026.11</dd></div>
+          <div><dt>역할</dt><dd>호환성 검증 및 이관 조율</dd></div>
+        </dl>
+        <div class="result-block">
+          <strong>기존·신규 환경 병행 운영</strong>
+          <p>개발팀별 정기 작업 활성화·비활성화 절차 및 현황 관리</p>
+        </div>
+      </header>
+      <div class="article-content">
+        <section>
+          <h2>예약 작업이 두 번 돌거나 빠지지 않도록</h2>
+          <p>기존 OS를 업그레이드하면서 빌드와 배포 파이프라인, 예약 실행 작업의 호환성을 유지해야 했습니다. 상용 작업이 양쪽에서 중복 실행되거나 전환 과정에서 빠지는 것도 관리해야 했습니다.</p>
+        </section>
+        <section>
+          <h2>플러그인 호환성부터 확인</h2>
+          <p>테스트 프로젝트에서 신규 OS와 Jenkins 플러그인의 호환성을 검증하고 파일시스템 이전 절차를 런북으로 정리했습니다. 개발·스테이지·상용 순으로 전환하고, 상용에서는 기존 환경과 신규 환경을 병행 운영했습니다.</p>
+        </section>
+        <section>
+          <h2>팀별 잡 전환 조율</h2>
+          <p>각 개발팀이 담당 작업의 새 환경 활성화와 이전 환경 비활성화를 실행했습니다. 저는 전환 절차를 안내하고 작업별 진행 상태를 관리했으며, 비활성·미사용 작업을 정리하는 과정에도 참여했습니다.</p>
+        </section>
+      </div>
+      <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>
+    </article>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <p>김재민 · Software Engineer</p>
+      <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>

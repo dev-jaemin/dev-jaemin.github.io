@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes 배포 설정 저장소 통합 및 무중단 전환 | 김재민</title>
+  <meta name="description" content="분산된 배포 설정을 한곳으로 모으면서 각 환경의 기존 배포 상태를 유지했습니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kubernetes 배포 설정 저장소 통합 및 무중단 전환 | 김재민">
+  <meta property="og:description" content="분산된 배포 설정을 한곳으로 모으면서 각 환경의 기존 배포 상태를 유지했습니다.">
+  <meta property="og:url" content="https://dev-jaemin.github.io/projects/gitops-migration/">
+  <link rel="canonical" href="https://dev-jaemin.github.io/projects/gitops-migration/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/"><span class="monogram" aria-hidden="true">JK</span> 김재민</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/#featured">대표 사례</a>
+        <a href="/#career">경력</a>
+        <a href="/#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap detail-main" id="main" tabindex="-1">
+    <article class="reading">
+      <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      <header class="article-header">
+        <p class="project-meta">여기어때컴퍼니</p>
+        <h1>Kubernetes 배포 설정 저장소 통합 및 무중단 전환</h1>
+        <p class="article-lead">분산된 배포 설정을 한곳으로 모으면서 각 환경의 기존 배포 상태를 유지했습니다.</p>
+        <dl class="article-meta">
+          <div><dt>기간</dt><dd>2026.06–2026.07</dd></div>
+          <div><dt>역할</dt><dd>전환 검증, Argo CD 구성 및 부하 대응</dd></div>
+        </dl>
+        <div class="result-block">
+          <strong>서비스 중단·Pod 재배포 없이 전환</strong>
+          <p>개발·스테이지·상용 환경에서 배포 설정 이전</p>
+        </div>
+      </header>
+      <div class="article-content">
+        <section>
+          <h2>저장소 경로만 바꾸고 워크로드는 그대로</h2>
+          <p>팀별로 저장소가 나뉘어 있어 장애 대응이나 기술 지원 시 배포 설정을 여러 곳에서 확인해야 했습니다. 설정은 한곳으로 모으되, 경로 변경 때문에 정상 서비스의 Pod가 교체되면 안 됐습니다.</p>
+        </section>
+        <section>
+          <h2>Helm 렌더링 결과를 전수 비교</h2>
+          <p>이전·신규 설정을 각각 Helm으로 렌더링해 결과를 전수 비교하는 스크립트를 작성했습니다. 동등성을 확인한 뒤 Argo CD의 참조 경로를 바꿨고, 개발·스테이지·상용 환경에서 배포 상태가 유지되는지 확인했습니다.</p>
+        </section>
+        <section>
+          <h2>전환 직후 늘어난 Git fetch 줄이기</h2>
+          <p>통합 후에는 한 서비스의 설정 변경에도 관련 없는 Git 요청이 늘었습니다. Argo CD가 서비스별 Manifest 경로의 변경 여부를 보고 캐시를 갱신하도록 바꿨습니다. 통합 직후 늘었던 Git 요청이 줄었고, 다른 팀원이 신규 워크로드 배포 자동화를 구현할 때 이 저장소를 사용했습니다.</p>
+        </section>
+      </div>
+      <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>
+    </article>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <p>김재민 · Software Engineer</p>
+      <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>

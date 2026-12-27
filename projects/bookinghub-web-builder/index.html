@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BookingHub 노코드 웹빌더 인프라 | 김재민</title>
+  <meta name="description" content="제휴점이 만든 정적 홈페이지를 호스팅하는 환경에서 사이트맵 자동 갱신과 단축 URL을 구현했습니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BookingHub 노코드 웹빌더 인프라 | 김재민">
+  <meta property="og:description" content="제휴점이 만든 정적 홈페이지를 호스팅하는 환경에서 사이트맵 자동 갱신과 단축 URL을 구현했습니다.">
+  <meta property="og:url" content="https://dev-jaemin.github.io/projects/bookinghub-web-builder/">
+  <link rel="canonical" href="https://dev-jaemin.github.io/projects/bookinghub-web-builder/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/"><span class="monogram" aria-hidden="true">JK</span> 김재민</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/#featured">대표 사례</a>
+        <a href="/#career">경력</a>
+        <a href="/#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap detail-main" id="main" tabindex="-1">
+    <article class="reading">
+      <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      <header class="article-header">
+        <p class="project-meta">여기어때컴퍼니</p>
+        <h1>BookingHub 노코드 웹빌더 인프라</h1>
+        <p class="article-lead">제휴점이 만든 정적 홈페이지를 호스팅하는 환경에서 사이트맵 자동 갱신과 단축 URL을 구현했습니다.</p>
+        <dl class="article-meta">
+          <div><dt>기간</dt><dd>2025.02–2025.03</dd></div>
+          <div><dt>역할</dt><dd>정적 호스팅의 사이트맵·URL 처리 구현</dd></div>
+        </dl>
+        <div class="result-block">
+          <strong>정적 호스팅에 동적 사이트맵 적용</strong>
+          <p>S3·CloudFront 기반 제휴점 홈페이지</p>
+        </div>
+      </header>
+      <div class="article-content">
+        <section>
+          <h2>정적 HTML이 바뀌면 사이트맵도 바뀌어야 했다</h2>
+          <p>노코드 웹빌더가 홈페이지를 HTML과 CSS로 생성해 S3에 올립니다. 신규 사이트나 변경 사항을 사이트맵에 반영해야 했고, 제휴점이 고객에게 공유하는 주문서나 예약 확인 링크도 짧아야 했습니다.</p>
+        </section>
+        <section>
+          <h2>S3 이벤트로 사이트맵 갱신</h2>
+          <p>S3 파일 저장 이벤트로 Lambda를 실행해 변경 경로를 확인했습니다. 새 제휴점 URL은 추가하고, 기존 제휴점은 최종 수정일을 갱신했습니다. CloudFront의 캐시도 갱신했습니다. Lambda@Edge를 사용해 단축 URL을 처리하고 공개 홈페이지 주소에서 .html 확장자를 제거했습니다.</p>
+        </section>
+      </div>
+      <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>
+    </article>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <p>김재민 · Software Engineer</p>
+      <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>

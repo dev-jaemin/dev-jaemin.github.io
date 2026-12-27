@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사내 AI 스킬 공유 플랫폼 | 김재민</title>
+  <meta name="description" content="동료가 올린 업무 절차를 AI 에이전트가 MCP로 가져다 쓰는 사내 플랫폼입니다. 저는 첫 등록·공유 기능을 만들고, 운영하면서 공유 권한과 탐색 방식, API와 저장소를 바꿨습니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="사내 AI 스킬 공유 플랫폼 | 김재민">
+  <meta property="og:description" content="동료가 올린 업무 절차를 AI 에이전트가 MCP로 가져다 쓰는 사내 플랫폼입니다. 저는 첫 등록·공유 기능을 만들고, 운영하면서 공유 권한과 탐색 방식, API와 저장소를 바꿨습니다.">
+  <meta property="og:url" content="https://dev-jaemin.github.io/projects/ai-skill-platform/">
+  <link rel="canonical" href="https://dev-jaemin.github.io/projects/ai-skill-platform/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/"><span class="monogram" aria-hidden="true">JK</span> 김재민</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/#featured">대표 사례</a>
+        <a href="/#career">경력</a>
+        <a href="/#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap detail-main" id="main" tabindex="-1">
+    <article class="reading">
+      <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      <header class="article-header">
+        <p class="project-meta">여기어때컴퍼니</p>
+        <h1>사내 AI 스킬 공유 플랫폼</h1>
+        <p class="article-lead">동료가 올린 업무 절차를 AI 에이전트가 MCP로 가져다 쓰는 사내 플랫폼입니다. 저는 첫 등록·공유 기능을 만들고, 운영하면서 공유 권한과 탐색 방식, API와 저장소를 바꿨습니다.</p>
+        <dl class="article-meta">
+          <div><dt>기간</dt><dd>2026.04–2026.11</dd></div>
+          <div><dt>역할</dt><dd>등록·공유 기능 FE·BE 개발 및 운영</dd></div>
+        </dl>
+        <div class="result-block">
+          <strong>회귀 테스트 1,071개</strong>
+          <p>Django에서 FastAPI로 옮기면서 사용 중인 API의 전후 동작을 비교했습니다.</p>
+        </div>
+      </header>
+      <nav aria-label="이 사례의 목차">
+        <ul class="case-outline">
+          <li><a href="#sharing">공유 정책</a></li>
+          <li><a href="#discovery">스킬 탐색</a></li>
+          <li><a href="#migration">API 전환</a></li>
+          <li><a href="#gitlab">GitLab 이전</a></li>
+        </ul>
+      </nav>
+      <div class="article-content">
+        <section id="sharing">
+          <h2>팀 안에서만 쓰는 스킬도 올릴 수 있게</h2>
+          <p>처음 만든 등록·공유 기능에서는 스킬을 올리면 전사에 공개됐습니다. 운영 중 인터뷰에서 팀 안에서만 쓰는 업무 절차를 올리기 어렵다는 이야기를 들었습니다. 스킬을 등록할 때 조직 단위로 공유 범위를 지정하고, 조회할 때는 사용자 소속에 따라 범위를 적용하도록 바꿨습니다.</p>
+          <p>스킬을 검사하는 LLM 규칙도 서비스 코드와 분리했습니다. 보안팀이 규칙을 바꿀 때마다 개발팀이 코드를 수정하고 다시 배포하는 절차가 필요 없어졌습니다.</p>
+        </section>
+        <section id="discovery">
+          <h2>유사도 검색에서 카테고리 탐색으로</h2>
+          <p>초기 유사도 검색이 잘 동작하려면 스킬 작성자가 설명과 메타데이터를 일관되게 써야 했습니다. 스킬이 늘 때마다 검색 결과가 적절한지도 검증해야 했습니다. 당시에는 카테고리 목록으로 탐색할 수 있는 규모여서, 필요한 분류의 스킬을 조회하고 내려받는 흐름을 제공했습니다.</p>
+        </section>
+        <section id="migration">
+          <h2>Django에서 FastAPI로, 기존 API 동작은 회귀 테스트로 확인</h2>
+          <p>Django의 기본 기능은 초기에 빠르게 기능을 만드는 데 도움이 됐습니다. 운영 중에는 팀에서 요청 처리 흐름을 추적하고 변경을 리뷰하는 일이 더 중요해졌습니다. 처리 흐름을 코드에서 명시적으로 따라갈 수 있도록 FastAPI로 옮겼습니다.</p>
+          <p>전환 전에 사용 중인 API를 대상으로 회귀 테스트를 구성했습니다. 총 1,071개 테스트로 전환 전후 응답과 동작을 비교했습니다.</p>
+        </section>
+        <section id="gitlab">
+          <h2>팀별 GitLab 저장소에서 다른 팀의 스킬을 재사용</h2>
+          <p>기존 Nexus의 버전 관리·보안 검사 기능은 활용도가 낮았습니다. 팀별 AI 개발 설정을 사내 Git 기반 가이드라인과 맞추기 위해 스킬 저장소를 팀별 GitLab으로 옮겼습니다. 다른 팀의 스킬을 복제해 쓰도록 Fork와 Clone을 구현했고, MCP를 통한 업로드·다운로드 개선에도 참여했습니다.</p>
+        </section>
+      </div>
+      <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>
+    </article>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <p>김재민 · Software Engineer</p>
+      <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>컬리상품권 사용성 개선 | 김재민</title>
+  <meta name="description" content="카카오톡 선물하기로 받는 사람의 전화번호 없이 상품권을 보낼 수 있게 하고, 검색 노출을 개선했습니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="컬리상품권 사용성 개선 | 김재민">
+  <meta property="og:description" content="카카오톡 선물하기로 받는 사람의 전화번호 없이 상품권을 보낼 수 있게 하고, 검색 노출을 개선했습니다.">
+  <meta property="og:url" content="https://dev-jaemin.github.io/projects/kurly-gift-cards/">
+  <link rel="canonical" href="https://dev-jaemin.github.io/projects/kurly-gift-cards/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/"><span class="monogram" aria-hidden="true">JK</span> 김재민</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/#featured">대표 사례</a>
+        <a href="/#career">경력</a>
+        <a href="/#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap detail-main" id="main" tabindex="-1">
+    <article class="reading">
+      <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      <header class="article-header">
+        <p class="project-meta">컬리페이</p>
+        <h1>컬리상품권 사용성 개선</h1>
+        <p class="article-lead">카카오톡 선물하기로 받는 사람의 전화번호 없이 상품권을 보낼 수 있게 하고, 검색 노출을 개선했습니다.</p>
+        <dl class="article-meta">
+          <div><dt>기간</dt><dd>2023.12–2024.02</dd></div>
+          <div><dt>역할</dt><dd>선물하기·검색 노출 개선 및 대량구매 개발 참여</dd></div>
+        </dl>
+        <div class="result-block">
+          <strong>카카오톡 선물하기 도입</strong>
+          <p>연락처 입력 없이 친구에게 전달 · 보관함에서 완료 여부 확인</p>
+        </div>
+      </header>
+      <div class="article-content">
+        <section>
+          <h2>전화번호를 모르는 친구에게도 선물하기</h2>
+          <p>기존 선물 흐름에서는 받는 사람의 전화번호를 알아야 했습니다. 카카오톡 공유 기능을 붙이면서 카카오 서버 콜백으로 수신한 전달 여부를 사용자에게 안내하고, 앱 내 웹뷰에서도 공유가 작동해야 했습니다.</p>
+        </section>
+        <section>
+          <h2>카카오톡 공유와 보관함의 전달 상태 연결</h2>
+          <p>카카오 SDK와 Next.js API를 연동했습니다. 일정과 도입 비용을 고려해 별도 실시간 연결 없이 완료 안내 화면에서 상품권 보관함으로 유도하고, 보관함이 서버에 전달 결과를 조회하도록 구성했습니다. Android 웹뷰에서는 앱 개발팀과 Intent 처리 방식을 확인하고 SDK의 패키지명 설정으로 호환성 문제를 해결했습니다.</p>
+        </section>
+        <section>
+          <h2>검색 노출과 대량구매</h2>
+          <p>중복 URL의 canonical과 Open Graph를 정리하고, 제목 구조와 이미지 대체 텍스트를 개선했습니다. 필요한 페이지를 네이버·구글 검색 도구에 등록하고, 기업용 대량구매 플랫폼 개발에도 참여했습니다.</p>
+        </section>
+      </div>
+      <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>
+    </article>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <p>김재민 · Software Engineer</p>
+      <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>

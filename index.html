@@ -1,11 +1,237 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>김재민 이력서</title>
-    <meta
-      http-equiv="refresh"
-      content="0; url=https://elastic-kettledrum-185.notion.site"
-    />
-  </head>
-  <body></body>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>김재민 | Software Engineer</title>
+  <meta name="description" content="프론트엔드 제품 개발부터 DevOps 배포·운영 개선까지, 김재민의 경력과 프로젝트를 소개합니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="김재민 | Software Engineer">
+  <meta property="og:description" content="프론트엔드 제품 개발부터 DevOps 배포·운영 개선까지, 김재민의 경력과 프로젝트를 소개합니다.">
+  <meta property="og:url" content="https://dev-jaemin.github.io/">
+  <link rel="canonical" href="https://dev-jaemin.github.io/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/"><span class="monogram" aria-hidden="true">JK</span> 김재민</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/#featured">대표 사례</a>
+        <a href="/#career">경력</a>
+        <a href="/#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="profile-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Software Engineer</p>
+          <h1 id="profile-title">김재민</h1>
+          <p class="hero-intro">여기어때에서 제휴점용 <strong>재고·판매 화면</strong>을 개발했습니다. 지금은 <strong>Kubernetes 배포 환경과 사내 AI 도구</strong>를 만들고 운영합니다.</p>
+          <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <aside class="summary" aria-labelledby="current-title">
+          <h2 id="current-title">여기어때컴퍼니</h2>
+          <dl>
+            <div><dt>DevOps Engineer</dt><dd>2026.04–현재</dd></div>
+            <div><dt>Frontend Engineer</dt><dd>2024.03–2026.03</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+    <div class="wrap home-main">
+      <section class="home-section" id="featured" aria-labelledby="featured-title">
+        <h2 class="section-heading" id="featured-title">대표 사례</h2>
+        <ul class="featured-grid">
+          <li>
+            <a class="feature-card" href="/projects/calendar-performance/">
+              <p class="project-meta">프론트엔드 <span class="card-arrow" aria-hidden="true">↗</span></p>
+              <h3>숙박 제휴점 재고·판매 관리 화면 성능 최적화</h3>
+              <span class="feature-art feature-bars" aria-hidden="true"><i></i><i></i></span>
+              <p class="feature-result">748 → 316 ms</p>
+              <small>판매·마감 캘린더 INP · 개발 환경 측정</small>
+            </a>
+          </li>
+          <li>
+            <a class="feature-card" href="/projects/gitops-migration/">
+              <p class="project-meta">DevOps <span class="card-arrow" aria-hidden="true">↗</span></p>
+              <h3>Kubernetes 배포 설정 저장소 통합 및 무중단 전환</h3>
+              <span class="feature-art feature-steps" aria-hidden="true"><i></i><b></b><i></i><b></b><i></i></span>
+              <p class="feature-result">서비스 중단·Pod 재배포 없이 전환</p>
+              <small>배포 설정 이전 · 개발·스테이지·상용</small>
+            </a>
+          </li>
+          <li>
+            <a class="feature-card" href="/projects/ai-skill-platform/">
+              <p class="project-meta">풀스택 · 사내 플랫폼 <span class="card-arrow" aria-hidden="true">↗</span></p>
+              <h3>사내 AI 스킬 공유 플랫폼</h3>
+              <span class="feature-art feature-tags" aria-hidden="true"><i></i><i></i><i></i></span>
+              <p class="feature-result">회귀 테스트 1,071개</p>
+              <small>Django → FastAPI API 동작 검증</small>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="home-section" id="career" aria-labelledby="career-title">
+        <h2 class="section-heading" id="career-title">경력과 프로젝트</h2>
+        <div class="work-group">
+          <div>
+            <h3>여기어때컴퍼니</h3>
+            <p class="group-detail">DevOps Engineer · 2026.04–현재</p>
+          </div>
+          <ul class="project-list">
+            <li>
+              <a class="project-row" href="/projects/ai-skill-platform/">
+                <strong>사내 AI 스킬 공유 플랫폼</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>MCP에서 쓰는 스킬 등록·공유, 조직별 접근 범위, GitLab Fork·Clone 구현</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-row" href="/projects/gitops-migration/">
+                <strong>Kubernetes 배포 설정 저장소 통합 및 무중단 전환</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>이전·신규 Helm 렌더링을 전수 비교한 뒤 Argo CD 참조 경로 교체</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-row" href="/projects/multicloud-kubernetes/">
+                <strong>AWS·GCP 멀티클라우드 Kubernetes 배포 표준화</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>EKS용 Helm·GitOps 배포 표준을 GKE로 확장</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-row" href="/projects/developer-portal/">
+                <strong>사내 개발자 포털의 팀별 독립 개발·배포 구조</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>공통 UI·인증 패키지와 팀별 독립 배포 구조 설계</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-row" href="/projects/jenkins-migration/">
+                <strong>Jenkins OS 업그레이드 및 상용 정기 작업 이관</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>빌드·플러그인 호환성 검증과 상용 정기 작업 이관 조율</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-row" href="/projects/java-runtime-review/">
+                <strong>Kubernetes 워크로드의 Java 런타임 점검</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>실제 실행 버전을 조사하고 공통 패치 절차 정리</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="work-group">
+          <div>
+            <h3>여기어때컴퍼니</h3>
+            <p class="group-detail">Frontend Engineer · 2024.03–2026.03</p>
+          </div>
+          <ul class="project-list">
+            <li>
+              <a class="project-row" href="/projects/calendar-performance/">
+                <strong>숙박 제휴점 재고·판매 관리 화면 성능 최적화</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>화면에 보이는 날짜만 렌더링하고 판매·마감 화면의 JS 연산 제거</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-row" href="/projects/partner-analytics/">
+                <strong>숙박 제휴점 판매·검색 데이터 분석 플랫폼</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>판매·지역 검색 집계 API와 분석 화면 개발</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-row" href="/projects/bookinghub-reservations/">
+                <strong>BookingHub 실시간 펜션 예약 시스템</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>멀티 객실·추가 옵션 선택 화면 개발, 첫 로드 번들 42 → 30 KB</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-row" href="/projects/bookinghub-web-builder/">
+                <strong>BookingHub 노코드 웹빌더 인프라</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>제휴점 정적 호스팅에 동적 사이트맵과 단축 URL 구현</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-row" href="/projects/travel-magazine-cms/">
+                <strong>여기어때 여행 매거진 CMS</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>검색 폼과 3단계 카테고리 화면, CMS 공통 UI</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="work-group">
+          <div>
+            <h3>여기어때컴퍼니</h3>
+            <p class="group-detail">개발 환경 개선</p>
+          </div>
+          <ul class="project-list">
+            <li>
+              <a class="project-row" href="/projects/developer-experience/">
+                <strong>개발 및 배포 자동화</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>팀 코드 검색, 통합 테스트, 공통 UI와 서버리스 배포</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="work-group">
+          <div>
+            <h3>컬리페이</h3>
+            <p class="group-detail">프론트개발팀 현장실습 · 2023.09–2024.02</p>
+          </div>
+          <ul class="project-list">
+            <li>
+              <a class="project-row" href="/projects/kurly-gift-cards/">
+                <strong>컬리상품권 사용성 개선</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>카카오톡 전달, 검색 노출 개선 및 대량구매 개발 참여</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="work-group">
+          <div>
+            <h3>사이드 프로젝트</h3>
+            <p class="group-detail">고려대학교 KWEB</p>
+          </div>
+          <ul class="project-list">
+            <li>
+              <a class="project-row" href="/projects/klub/">
+                <strong>KLUB</strong>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <span>교내 동아리 홍보·관리 서비스 · 초대 리드 및 프론트엔드 개발</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="home-section" aria-labelledby="about-title">
+        <h2 class="section-heading" id="about-title">수상과 학력</h2>
+        <p class="about-line">여기어때 기술총괄 Super Excellence(2025) · 기술2총괄 우수사원(2024) · 사내 해커톤 대상(2025)</p>
+        <p class="about-line">고려대학교 컴퓨터학과 심화전공 · KWEB 학회장 · AWS Certified Developer – Associate</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <p>김재민 · Software Engineer</p>
+      <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
 </html>

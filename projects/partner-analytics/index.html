@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>숙박 제휴점 판매·검색 데이터 분석 플랫폼 | 김재민</title>
+  <meta name="description" content="제휴점이 판매·프로모션 실적, 경쟁점 지표와 지역 검색 트렌드를 조회하는 화면과 API를 만들었습니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="숙박 제휴점 판매·검색 데이터 분석 플랫폼 | 김재민">
+  <meta property="og:description" content="제휴점이 판매·프로모션 실적, 경쟁점 지표와 지역 검색 트렌드를 조회하는 화면과 API를 만들었습니다.">
+  <meta property="og:url" content="https://dev-jaemin.github.io/projects/partner-analytics/">
+  <link rel="canonical" href="https://dev-jaemin.github.io/projects/partner-analytics/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/"><span class="monogram" aria-hidden="true">JK</span> 김재민</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/#featured">대표 사례</a>
+        <a href="/#career">경력</a>
+        <a href="/#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap detail-main" id="main" tabindex="-1">
+    <article class="reading">
+      <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      <header class="article-header">
+        <p class="project-meta">여기어때컴퍼니</p>
+        <h1>숙박 제휴점 판매·검색 데이터 분석 플랫폼</h1>
+        <p class="article-lead">제휴점이 판매·프로모션 실적, 경쟁점 지표와 지역 검색 트렌드를 조회하는 화면과 API를 만들었습니다.</p>
+        <dl class="article-meta">
+          <div><dt>기간</dt><dd>2024.05–2024.11</dd></div>
+          <div><dt>역할</dt><dd>집계 API, 지역 검색 트렌드 API 및 화면 개발</dd></div>
+        </dl>
+        <div class="result-block">
+          <strong>조회 성능을 유지하며 인덱스 컬럼 수 절반 축소</strong>
+          <p>2년 치 예약 데이터 기반 · 최대 180일 범위 집계</p>
+        </div>
+      </header>
+      <div class="article-content">
+        <section>
+          <h2>예약 데이터 집계에서 맞춰야 했던 것</h2>
+          <p>예약 단위 데이터가 매일 적재되는 환경에서 숙소·지역·일자와 여러 조건을 조합한 조회를 제공해야 했습니다. 집계값을 원본 예약과 맞춰야 했고 화면을 처음 열면 데이터가 뜨기까지 5~10초가 걸렸습니다.</p>
+        </section>
+        <section>
+          <h2>API의 집계값을 원본 예약과 대조</h2>
+          <p>초기에는 집계 API 서버를 개발했고, 후속 단계에서는 경쟁점·지역 검색 트렌드 API와 지역 검색 트렌드 화면을 개발했습니다. 데이터 조직과 적재 흐름을 맞추고 DBA와 Aurora MySQL 환경을 구성했습니다. Spring Boot와 Java 21으로 API를 구현하고, 조건별 검증 SQL을 작성해 원본 예약과 집계 결과를 직접 대조했습니다.</p>
+        </section>
+        <section>
+          <h2>인덱스 후보 비교와 초기 화면 표시</h2>
+          <p>DBA와 복합 인덱스 후보별 실행 계획 및 조회 시간을 비교해 성능이 비슷한 후보 중 컬럼 수가 절반인 구성을 선택했습니다. Caffeine과 React Query를 사용해 반복 조회를 줄이고, 데이터가 필요 없는 영역을 먼저 표시한 뒤 나머지는 스켈레톤과 지연 로딩으로 보여줬습니다.</p>
+        </section>
+      </div>
+      <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>
+    </article>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <p>김재민 · Software Engineer</p>
+      <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>

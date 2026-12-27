@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>여기어때 여행 매거진 CMS | 김재민</title>
+  <meta name="description" content="여행 매거진의 콘텐츠 조회와 카테고리 관리 화면을 개발하고 여러 CMS에서 UI를 공유하는 기반을 마련했습니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="여기어때 여행 매거진 CMS | 김재민">
+  <meta property="og:description" content="여행 매거진의 콘텐츠 조회와 카테고리 관리 화면을 개발하고 여러 CMS에서 UI를 공유하는 기반을 마련했습니다.">
+  <meta property="og:url" content="https://dev-jaemin.github.io/projects/travel-magazine-cms/">
+  <link rel="canonical" href="https://dev-jaemin.github.io/projects/travel-magazine-cms/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/"><span class="monogram" aria-hidden="true">JK</span> 김재민</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/#featured">대표 사례</a>
+        <a href="/#career">경력</a>
+        <a href="/#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap detail-main" id="main" tabindex="-1">
+    <article class="reading">
+      <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      <header class="article-header">
+        <p class="project-meta">여기어때컴퍼니</p>
+        <h1>여기어때 여행 매거진 CMS</h1>
+        <p class="article-lead">여행 매거진의 콘텐츠 조회와 카테고리 관리 화면을 개발하고 여러 CMS에서 UI를 공유하는 기반을 마련했습니다.</p>
+        <dl class="article-meta">
+          <div><dt>기간</dt><dd>2024.04–2024.07</dd></div>
+          <div><dt>역할</dt><dd>콘텐츠 조회·카테고리 관리 프론트엔드</dd></div>
+        </dl>
+        <div class="result-block">
+          <strong>API 완성 전 화면 개발 진행</strong>
+          <p>MSW로 API 모킹 · Turborepo로 공통 디자인 시스템 공유</p>
+        </div>
+      </header>
+      <div class="article-content">
+        <section>
+          <h2>API가 준비되기 전에 관리 화면 개발</h2>
+          <p>콘텐츠 관리 화면에는 여러 검색 조건과 계층형 카테고리가 필요했습니다. 백엔드보다 프론트엔드 일정이 앞섰고, 이후 다른 CMS 프로젝트에서도 디자인 시스템을 공유할 수 있어야 했습니다.</p>
+        </section>
+        <section>
+          <h2>검색 폼·카테고리 관리와 공통 UI</h2>
+          <p>기존 프로젝트와 신규 프로젝트를 함께 관리할 수 있도록 Turborepo를 도입했고, 의존성 관리와 브랜치 전략을 팀에 제안했습니다. 검색 폼은 React Hook Form과 연동해 입력 중 리렌더링을 줄였고, 대·중·소 분류는 재귀적으로 표시했습니다. MSW로 API 응답을 먼저 구현해 화면을 개발하고, 백엔드 API가 준비된 뒤 연동했습니다.</p>
+        </section>
+      </div>
+      <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>
+    </article>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <p>김재민 · Software Engineer</p>
+      <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>숙박 제휴점 재고·판매 관리 화면 성능 최적화 | 김재민</title>
+  <meta name="description" content="숙소 담당자가 재고를 수정하거나 판매를 마감할 때 화면이 늦게 갱신됐습니다. 재고 달력의 렌더링 범위와 판매·마감 화면의 JS 연산을 각각 줄였습니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="숙박 제휴점 재고·판매 관리 화면 성능 최적화 | 김재민">
+  <meta property="og:description" content="숙소 담당자가 재고를 수정하거나 판매를 마감할 때 화면이 늦게 갱신됐습니다. 재고 달력의 렌더링 범위와 판매·마감 화면의 JS 연산을 각각 줄였습니다.">
+  <meta property="og:url" content="https://dev-jaemin.github.io/projects/calendar-performance/">
+  <link rel="canonical" href="https://dev-jaemin.github.io/projects/calendar-performance/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/"><span class="monogram" aria-hidden="true">JK</span> 김재민</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/#featured">대표 사례</a>
+        <a href="/#career">경력</a>
+        <a href="/#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap detail-main" id="main" tabindex="-1">
+    <article class="reading">
+      <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      <header class="article-header">
+        <p class="project-meta">여기어때컴퍼니</p>
+        <h1>숙박 제휴점 재고·판매 관리 화면 성능 최적화</h1>
+        <p class="article-lead">숙소 담당자가 재고를 수정하거나 판매를 마감할 때 화면이 늦게 갱신됐습니다. 재고 달력의 렌더링 범위와 판매·마감 화면의 JS 연산을 각각 줄였습니다.</p>
+        <dl class="article-meta">
+          <div><dt>기간</dt><dd>2024–2026</dd></div>
+          <div><dt>역할</dt><dd>프론트엔드 성능 분석 및 개선</dd></div>
+        </dl>
+        <div class="result-block">
+          <strong>748 → 316 ms</strong>
+          <p>판매·마감 캘린더 INP 약 58% 단축 · 개발 환경 비교 측정</p>
+        </div>
+      </header>
+      <div class="article-content">
+        <section>
+          <h2>날짜나 객실이 늘면 왜 입력이 늦어졌나</h2>
+          <p>제휴점은 한 화면에서 여러 날짜의 재고와 판매·마감 상태를 관리합니다. 날짜와 상품 수가 늘면 입력 화면 갱신이 늦고 스크롤이 끊겼습니다. 특히 날짜 범위가 넓을수록 화면 밖 셀까지 렌더링하는 비용이 커졌습니다.</p>
+        </section>
+        <section>
+          <h2>재고와 판매·마감 화면을 따로 개선</h2>
+          <p>재고 캘린더에서는 동종 플랫폼의 입력 지연을 벤치마킹한 뒤 날짜 단위 윈도잉으로 화면에 필요한 구간만 렌더링했습니다. 같은 내용의 행은 메모이제이션으로 반복 렌더링을 줄였습니다.</p>
+          <p>판매·마감 캘린더에서는 테이블을 갱신할 때 발생하는 불필요한 JavaScript 연산을 제거하고, 연산과 렌더링 비용을 줄이는 대체 UI를 제안해 구현했습니다.</p>
+        </section>
+        <section>
+          <h2>검증 결과</h2>
+          <p>재고 캘린더의 INP는 기본 시나리오 276 → 169ms, 최고 부하 시나리오 1,387 → 720ms로 줄었습니다. 판매·마감 캘린더는 748 → 316ms로 줄었고, 비교한 시나리오에서 스크롤 프레임 드롭도 해소했습니다. 세 수치는 모두 개발 환경의 시나리오별 비교값입니다.</p>
+        </section>
+      </div>
+      <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>
+    </article>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <p>김재민 · Software Engineer</p>
+      <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>

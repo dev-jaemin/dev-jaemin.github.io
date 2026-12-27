@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes 워크로드의 Java 런타임 점검 | 김재민</title>
+  <meta name="description" content="실행 중인 Java 버전을 기준으로 패치가 필요한 워크로드를 조사했습니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kubernetes 워크로드의 Java 런타임 점검 | 김재민">
+  <meta property="og:description" content="실행 중인 Java 버전을 기준으로 패치가 필요한 워크로드를 조사했습니다.">
+  <meta property="og:url" content="https://dev-jaemin.github.io/projects/java-runtime-review/">
+  <link rel="canonical" href="https://dev-jaemin.github.io/projects/java-runtime-review/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/"><span class="monogram" aria-hidden="true">JK</span> 김재민</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/#featured">대표 사례</a>
+        <a href="/#career">경력</a>
+        <a href="/#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap detail-main" id="main" tabindex="-1">
+    <article class="reading">
+      <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      <header class="article-header">
+        <p class="project-meta">여기어때컴퍼니</p>
+        <h1>Kubernetes 워크로드의 Java 런타임 점검</h1>
+        <p class="article-lead">실행 중인 Java 버전을 기준으로 패치가 필요한 워크로드를 조사했습니다.</p>
+        <dl class="article-meta">
+          <div><dt>기간</dt><dd>2026.10–2026.11</dd></div>
+          <div><dt>역할</dt><dd>영향 범위 파악 및 패치 안내</dd></div>
+        </dl>
+        <div class="result-block">
+          <strong>실행 중인 Java를 기준으로 점검</strong>
+          <p>런타임 조사 결과와 공통 패치 가이드 공유</p>
+        </div>
+      </header>
+      <div class="article-content">
+        <section>
+          <h2>실제 실행 중인 버전이 필요했던 이유</h2>
+          <p>소스 코드에 선언된 Java 버전만으로는 배포 환경의 실제 영향 범위를 확정하기 어려웠습니다. 팀별로 워크로드를 개별 확인하기 전에 실행 환경을 기준으로 조사할 필요가 있었습니다.</p>
+        </section>
+        <section>
+          <h2>런타임을 조사하고 패치 범위 결정</h2>
+          <p>Kubernetes에서 실행 중인 Java 프로세스와 런타임 버전을 조사하는 스크립트를 작성해 결과를 공유했습니다. 공식 이미지의 패치 버전을 사용할 수 있는 시점과 재배포 절차를 안내하고, 직접 운영하는 도구에는 패치를 적용했습니다.</p>
+        </section>
+      </div>
+      <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>
+    </article>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <p>김재민 · Software Engineer</p>
+      <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사내 개발자 포털의 팀별 독립 개발·배포 구조 | 김재민</title>
+  <meta name="description" content="팀별 기능은 독립적으로 배포하면서 포털 내비게이션과 인증 경험을 공유하도록 설계했습니다.">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="사내 개발자 포털의 팀별 독립 개발·배포 구조 | 김재민">
+  <meta property="og:description" content="팀별 기능은 독립적으로 배포하면서 포털 내비게이션과 인증 경험을 공유하도록 설계했습니다.">
+  <meta property="og:url" content="https://dev-jaemin.github.io/projects/developer-portal/">
+  <link rel="canonical" href="https://dev-jaemin.github.io/projects/developer-portal/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/"><span class="monogram" aria-hidden="true">JK</span> 김재민</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/#featured">대표 사례</a>
+        <a href="/#career">경력</a>
+        <a href="/#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap detail-main" id="main" tabindex="-1">
+    <article class="reading">
+      <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
+      <header class="article-header">
+        <p class="project-meta">여기어때컴퍼니</p>
+        <h1>사내 개발자 포털의 팀별 독립 개발·배포 구조</h1>
+        <p class="article-lead">팀별 기능은 독립적으로 배포하면서 포털 내비게이션과 인증 경험을 공유하도록 설계했습니다.</p>
+        <dl class="article-meta">
+          <div><dt>기간</dt><dd>2026.10–2026.11</dd></div>
+          <div><dt>역할</dt><dd>공통 패키지 및 런타임 설정 설계·구현</dd></div>
+        </dl>
+        <div class="result-block">
+          <strong>메뉴·권한 변경에서 코드 재배포 제거</strong>
+          <p>공통 UI·인증 패키지로 두 개발팀의 포털 합류 지원</p>
+        </div>
+      </header>
+      <div class="article-content">
+        <section>
+          <h2>팀별 배포 일정이 다른 하나의 포털</h2>
+          <p>여러 개발 조직이 한 포털에서 기능을 제공하되, 각 팀의 개발과 출시 일정은 독립적이어야 했습니다. 내비게이션과 인증 경험의 일관성도 유지해야 했습니다.</p>
+        </section>
+        <section>
+          <h2>팀마다 저장소를 두고 UI와 인증만 공유</h2>
+          <p>단일 저장소와 모노레포는 릴리스 조율 부담이 있었고, 마이크로 프론트엔드는 당시 규모 대비 운영 복잡도가 높았습니다. 팀별 저장소를 분리하고, 상단·좌측 내비게이션과 인증 로직은 공통 JavaScript 패키지로 제공했습니다.</p>
+        </section>
+        <section>
+          <h2>메뉴를 바꿀 때 배포하지 않도록</h2>
+          <p>메뉴와 메뉴별 접근 권한은 관리 화면에서 바꿀 수 있는 런타임 설정으로 전환했고, 반복 메뉴 조회는 캐시로 백엔드 부하를 줄였습니다. 공통 패키지를 적용한 팀들은 개별 배포를 유지하면서 같은 포털 경험을 제공할 수 있게 됐습니다.</p>
+        </section>
+      </div>
+      <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>
+    </article>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row">
+      <p>김재민 · Software Engineer</p>
+      <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>
