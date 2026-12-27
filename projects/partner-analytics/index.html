@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>숙박 제휴점 판매·검색 데이터 분석 플랫폼 | 김재민</title>
   <meta name="description" content="제휴점이 판매·프로모션 실적, 경쟁점 지표와 지역 검색 트렌드를 조회하는 화면과 API를 만들었습니다.">
-  <meta name="theme-color" content="#f8f9fc">
+  <meta name="theme-color" content="#f6f5f2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="숙박 제휴점 판매·검색 데이터 분석 플랫폼 | 김재민">
   <meta property="og:description" content="제휴점이 판매·프로모션 실적, 경쟁점 지표와 지역 검색 트렌드를 조회하는 화면과 API를 만들었습니다.">
   <meta property="og:url" content="https://dev-jaemin.github.io/projects/partner-analytics/">
   <link rel="canonical" href="https://dev-jaemin.github.io/projects/partner-analytics/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=46145f7a5a">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -27,7 +28,7 @@
     </div>
   </header>
   <main class="wrap detail-main" id="main" tabindex="-1">
-    <article class="reading">
+    <article class="reading theme-sand">
       <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
       <header class="article-header">
         <p class="project-meta">여기어때컴퍼니</p>
@@ -44,16 +45,22 @@
       </header>
       <div class="article-content">
         <section>
-          <h2>예약 데이터 집계에서 맞춰야 했던 것</h2>
-          <p>예약 단위 데이터가 매일 적재되는 환경에서 숙소·지역·일자와 여러 조건을 조합한 조회를 제공해야 했습니다. 집계값을 원본 예약과 맞춰야 했고 화면을 처음 열면 데이터가 뜨기까지 5~10초가 걸렸습니다.</p>
+          <h2>예약 단위 데이터에서 제휴점이 쓸 집계 지표 만들기</h2>
+          <p>제휴점은 판매·프로모션 실적과 지역 검색 추세를 숙소·지역·일자 등 조건을 바꿔 확인할 수 있어야 했습니다. 데이터 조직에서 가공한 예약 단위 데이터를 서비스 DB에 매일 적재했고, 화면에서는 최대 180일의 데이터를 조건별로 집계해야 했습니다.</p>
+          <p>데이터 조직과 적재 흐름을 맞추고 DBA와 Aurora MySQL 환경을 구성했습니다. 초기에는 Spring Boot로 판매 집계 API를 개발했고, 후속 단계에서는 경쟁점·지역 검색 트렌드 API와 지역 검색 트렌드 화면을 맡았습니다.</p>
         </section>
         <section>
-          <h2>API의 집계값을 원본 예약과 대조</h2>
-          <p>초기에는 집계 API 서버를 개발했고, 후속 단계에서는 경쟁점·지역 검색 트렌드 API와 지역 검색 트렌드 화면을 개발했습니다. 데이터 조직과 적재 흐름을 맞추고 DBA와 Aurora MySQL 환경을 구성했습니다. Spring Boot와 Java 21으로 API를 구현하고, 조건별 검증 SQL을 작성해 원본 예약과 집계 결과를 직접 대조했습니다.</p>
+          <h2>집계값이 다르면 데이터 가공과 API 계산을 함께 확인</h2>
+          <p>결과값은 원본을 분석용 데이터로 가공하는 단계와 API가 조회 조건을 적용해 집계하는 단계에 모두 영향을 받습니다. 조건별로 검증 SQL을 작성해 API 집계값을 원본 예약 내역에서 계산한 값과 직접 대조했습니다. 값이 어긋나면 데이터 조직과 가공 단계와 API 집계 로직을 함께 확인하고 조건별 결과를 다시 비교했습니다.</p>
         </section>
         <section>
-          <h2>인덱스 후보 비교와 초기 화면 표시</h2>
-          <p>DBA와 복합 인덱스 후보별 실행 계획 및 조회 시간을 비교해 성능이 비슷한 후보 중 컬럼 수가 절반인 구성을 선택했습니다. Caffeine과 React Query를 사용해 반복 조회를 줄이고, 데이터가 필요 없는 영역을 먼저 표시한 뒤 나머지는 스켈레톤과 지연 로딩으로 보여줬습니다.</p>
+          <h2>조회 성능을 비교해 더 적은 컬럼으로 인덱스 구성</h2>
+          <p>집계 쿼리의 조건을 기준으로 복합 인덱스의 컬럼 조합과 순서를 바꿔 봤습니다. DBA와 후보별 실행 계획과 조회 시간을 비교한 뒤, 조회 성능이 비슷한 후보 중 구성 컬럼 수를 절반으로 줄인 인덱스를 선택했습니다.</p>
+        </section>
+        <section>
+          <h2>집계 응답이 오기 전에 화면 구조부터 표시</h2>
+          <p>초기 화면에 데이터가 뜨기까지 5~10초 걸리는 경우가 있었습니다. 서버에서는 인덱스와 Caffeine Cache로 조회 비용을 줄이고, 프론트엔드에서는 React Query로 중복 요청을 줄였습니다.</p>
+          <p>화면 전체를 집계 응답에 묶어 두면 조회를 빠르게 해도 응답이 늦는 구간의 대기는 남습니다. 데이터가 필요 없는 영역은 먼저 표시하고, 응답이 필요한 영역은 스켈레톤으로 자리를 안내한 뒤 데이터를 불러오도록 구성했습니다.</p>
         </section>
       </div>
       <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>

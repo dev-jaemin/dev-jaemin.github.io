@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kubernetes 워크로드의 Java 런타임 점검 | 김재민</title>
   <meta name="description" content="실행 중인 Java 버전을 기준으로 패치가 필요한 워크로드를 조사했습니다.">
-  <meta name="theme-color" content="#f8f9fc">
+  <meta name="theme-color" content="#f6f5f2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Kubernetes 워크로드의 Java 런타임 점검 | 김재민">
   <meta property="og:description" content="실행 중인 Java 버전을 기준으로 패치가 필요한 워크로드를 조사했습니다.">
   <meta property="og:url" content="https://dev-jaemin.github.io/projects/java-runtime-review/">
   <link rel="canonical" href="https://dev-jaemin.github.io/projects/java-runtime-review/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=46145f7a5a">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -27,7 +28,7 @@
     </div>
   </header>
   <main class="wrap detail-main" id="main" tabindex="-1">
-    <article class="reading">
+    <article class="reading theme-sage">
       <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
       <header class="article-header">
         <p class="project-meta">여기어때컴퍼니</p>
@@ -49,7 +50,8 @@
         </section>
         <section>
           <h2>런타임을 조사하고 패치 범위 결정</h2>
-          <p>Kubernetes에서 실행 중인 Java 프로세스와 런타임 버전을 조사하는 스크립트를 작성해 결과를 공유했습니다. 공식 이미지의 패치 버전을 사용할 수 있는 시점과 재배포 절차를 안내하고, 직접 운영하는 도구에는 패치를 적용했습니다.</p>
+          <p>Kubernetes에서 실행 중인 Java 프로세스와 런타임 버전을 조사하는 스크립트를 작성했습니다. 조사 결과를 한 시트에 정리해 각 팀이 패치가 필요한 워크로드를 확인할 수 있도록 공유했습니다.</p>
+          <p>공식 Temurin 패치 이미지가 제공되면 각 서비스의 빌드 설정을 따로 수정하지 않고 재배포할 수 있는 절차를 안내했습니다. 직접 운영하는 도구에는 패치를 적용하고 불필요한 JDK도 정리했습니다.</p>
         </section>
       </div>
       <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>

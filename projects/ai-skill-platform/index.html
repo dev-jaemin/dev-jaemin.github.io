@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>사내 AI 스킬 공유 플랫폼 | 김재민</title>
   <meta name="description" content="동료가 올린 업무 절차를 AI 에이전트가 MCP로 가져다 쓰는 사내 플랫폼입니다. 저는 첫 등록·공유 기능을 만들고, 운영하면서 공유 권한과 탐색 방식, API와 저장소를 바꿨습니다.">
-  <meta name="theme-color" content="#f8f9fc">
+  <meta name="theme-color" content="#f6f5f2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="사내 AI 스킬 공유 플랫폼 | 김재민">
   <meta property="og:description" content="동료가 올린 업무 절차를 AI 에이전트가 MCP로 가져다 쓰는 사내 플랫폼입니다. 저는 첫 등록·공유 기능을 만들고, 운영하면서 공유 권한과 탐색 방식, API와 저장소를 바꿨습니다.">
   <meta property="og:url" content="https://dev-jaemin.github.io/projects/ai-skill-platform/">
   <link rel="canonical" href="https://dev-jaemin.github.io/projects/ai-skill-platform/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=46145f7a5a">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -27,7 +28,7 @@
     </div>
   </header>
   <main class="wrap detail-main" id="main" tabindex="-1">
-    <article class="reading">
+    <article class="reading theme-lilac">
       <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
       <header class="article-header">
         <p class="project-meta">여기어때컴퍼니</p>
@@ -52,22 +53,25 @@
       </nav>
       <div class="article-content">
         <section id="sharing">
-          <h2>팀 안에서만 쓰는 스킬도 올릴 수 있게</h2>
-          <p>처음 만든 등록·공유 기능에서는 스킬을 올리면 전사에 공개됐습니다. 운영 중 인터뷰에서 팀 안에서만 쓰는 업무 절차를 올리기 어렵다는 이야기를 들었습니다. 스킬을 등록할 때 조직 단위로 공유 범위를 지정하고, 조회할 때는 사용자 소속에 따라 범위를 적용하도록 바꿨습니다.</p>
-          <p>스킬을 검사하는 LLM 규칙도 서비스 코드와 분리했습니다. 보안팀이 규칙을 바꿀 때마다 개발팀이 코드를 수정하고 다시 배포하는 절차가 필요 없어졌습니다.</p>
+          <h2>전사 공개만 가능했던 스킬에 조직별 공유 범위 추가</h2>
+          <p>첫 버전에서 제가 만든 등록·공유 기능은 스킬을 올리면 전사에 공개되는 구조였습니다. 운영 중 사용자 인터뷰에서 팀 내부에서만 쓰는 절차도 스킬로 만들고 싶지만 공개 범위가 부담된다는 이야기를 들었습니다. 등록할 때 공유할 조직 범위를 지정하고, 조회할 때 사용자 소속을 기준으로 해당 범위를 적용하도록 바꿨습니다.</p>
+          <p>누가 스킬을 볼 수 있는지와 업로드 내용이 보안 정책에 맞는지는 서로 다른 문제였습니다. 조직별 공유 범위는 제품 기능으로 두고, 업로드 시 적용하는 LLM 검사 규칙은 서비스 코드에서 분리했습니다. 보안팀이 직접 규칙을 관리할 수 있게 되면서 정책을 바꿀 때마다 개발팀의 수정과 배포를 기다리는 절차가 사라졌습니다.</p>
         </section>
         <section id="discovery">
-          <h2>유사도 검색에서 카테고리 탐색으로</h2>
-          <p>초기 유사도 검색이 잘 동작하려면 스킬 작성자가 설명과 메타데이터를 일관되게 써야 했습니다. 스킬이 늘 때마다 검색 결과가 적절한지도 검증해야 했습니다. 당시에는 카테고리 목록으로 탐색할 수 있는 규모여서, 필요한 분류의 스킬을 조회하고 내려받는 흐름을 제공했습니다.</p>
+          <h2>사용자가 필요로 한 것은 스킬을 찾아 바로 써보는 흐름</h2>
+          <p>초기에는 MCP 사용을 유도하기 위해 직접 다운로드를 없앴습니다. 운영 중 사용자들은 필요한 스킬을 고르기 어렵고 다운로드가 사라져 불편하다고 이야기했습니다. 카테고리 목록에서 필요한 스킬을 찾아 직접 내려받는 흐름을 다시 제공했습니다.</p>
+          <p>기존 유사도 검색을 계속 다듬으려면 작성자가 설명과 메타데이터를 충분히 남겨야 하고, 팀은 검색 결과가 적절한지 확인할 평가 사례를 만들어 유지해야 했습니다. 실제로 작성자가 분류나 태그를 충분히 사용하지 않는 경우가 있었고, 당시 등록 규모에서는 카테고리 목록으로도 탐색할 수 있다고 판단했습니다. 검색 품질 평가와 운영에 드는 비용을 감안해 카테고리 탐색을 선택했습니다.</p>
         </section>
         <section id="migration">
-          <h2>Django에서 FastAPI로, 기존 API 동작은 회귀 테스트로 확인</h2>
-          <p>Django의 기본 기능은 초기에 빠르게 기능을 만드는 데 도움이 됐습니다. 운영 중에는 팀에서 요청 처리 흐름을 추적하고 변경을 리뷰하는 일이 더 중요해졌습니다. 처리 흐름을 코드에서 명시적으로 따라갈 수 있도록 FastAPI로 옮겼습니다.</p>
-          <p>전환 전에 사용 중인 API를 대상으로 회귀 테스트를 구성했습니다. 총 1,071개 테스트로 전환 전후 응답과 동작을 비교했습니다.</p>
+          <h2>인증과 스킬별 접근 권한을 코드에서 추적하기 쉽게</h2>
+          <p>Django의 기본 기능은 첫 버전을 빠르게 만드는 데 도움이 됐습니다. 운영 중 특히 이해하기 어려웠던 부분은 인증 관련 API였습니다. 사용자 인증은 프레임워크가 추상화한 흐름을 타는 한편, 해당 사용자가 특정 스킬을 다룰 수 있는지는 서비스의 별도 인가 규칙으로 판단해야 했습니다. 팀이 Django에 익숙하지 않은 상황에서 요청을 따라가며 인증과 스킬 권한 확인이 각각 어디서 이뤄지는지 파악하고 변경을 리뷰하는 데 시간이 들었습니다.</p>
+          <p>인증을 거친 요청이 어디서 스킬 접근 권한을 확인하는지 팀이 코드에서 더 명시적으로 따라갈 수 있는 구조가 필요했습니다. 이 흐름을 리뷰하기 쉽게 만들기 위해 FastAPI로 전환했습니다.</p>
+          <p>프레임워크가 바뀌어도 기존 사용 흐름이 깨지지 않도록 사용 중인 API를 대상으로 회귀 테스트를 구성했습니다. 전환 전후의 테스트 대상 응답과 동작을 총 1,071개 테스트로 비교해 동등성을 확인했습니다.</p>
         </section>
         <section id="gitlab">
           <h2>팀별 GitLab 저장소에서 다른 팀의 스킬을 재사용</h2>
-          <p>기존 Nexus의 버전 관리·보안 검사 기능은 활용도가 낮았습니다. 팀별 AI 개발 설정을 사내 Git 기반 가이드라인과 맞추기 위해 스킬 저장소를 팀별 GitLab으로 옮겼습니다. 다른 팀의 스킬을 복제해 쓰도록 Fork와 Clone을 구현했고, MCP를 통한 업로드·다운로드 개선에도 참여했습니다.</p>
+          <p>초기 저장소인 Nexus의 버전 관리와 보안 검사 기능은 실제 운영에서 활용도가 낮았습니다. 조직별 AI 개발 설정을 Git으로 관리하는 사내 가이드라인과 스킬 관리 방식을 맞추기 위해 저장소를 팀별 GitLab으로 이관했습니다.</p>
+          <p>다른 팀의 스킬을 가져와 활용할 수 있도록 Fork와 Clone을 구현했고, MCP의 업로드·다운로드 개선에도 참여했습니다. 그 결과 팀마다 스킬을 관리하면서 필요한 스킬은 다른 팀에서도 가져다 쓸 수 있는 흐름을 제공했습니다.</p>
         </section>
       </div>
       <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>

@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>숙박 제휴점 재고·판매 관리 화면 성능 최적화 | 김재민</title>
   <meta name="description" content="숙소 담당자가 재고를 수정하거나 판매를 마감할 때 화면이 늦게 갱신됐습니다. 재고 달력의 렌더링 범위와 판매·마감 화면의 JS 연산을 각각 줄였습니다.">
-  <meta name="theme-color" content="#f8f9fc">
+  <meta name="theme-color" content="#f6f5f2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="숙박 제휴점 재고·판매 관리 화면 성능 최적화 | 김재민">
   <meta property="og:description" content="숙소 담당자가 재고를 수정하거나 판매를 마감할 때 화면이 늦게 갱신됐습니다. 재고 달력의 렌더링 범위와 판매·마감 화면의 JS 연산을 각각 줄였습니다.">
   <meta property="og:url" content="https://dev-jaemin.github.io/projects/calendar-performance/">
   <link rel="canonical" href="https://dev-jaemin.github.io/projects/calendar-performance/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=46145f7a5a">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -27,7 +28,7 @@
     </div>
   </header>
   <main class="wrap detail-main" id="main" tabindex="-1">
-    <article class="reading">
+    <article class="reading theme-peach">
       <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
       <header class="article-header">
         <p class="project-meta">여기어때컴퍼니</p>
@@ -44,17 +45,21 @@
       </header>
       <div class="article-content">
         <section>
-          <h2>날짜나 객실이 늘면 왜 입력이 늦어졌나</h2>
-          <p>제휴점은 한 화면에서 여러 날짜의 재고와 판매·마감 상태를 관리합니다. 날짜와 상품 수가 늘면 입력 화면 갱신이 늦고 스크롤이 끊겼습니다. 특히 날짜 범위가 넓을수록 화면 밖 셀까지 렌더링하는 비용이 커졌습니다.</p>
+          <h2>같은 캘린더라도 두 화면의 비용을 따로 봤다</h2>
+          <p>제휴점은 한 화면에서 여러 날짜와 객실의 재고와 판매 상태를 관리합니다. 한 번에 렌더링해야 하는 컴포넌트가 많아지면서 스크롤이 끊기고, 판매·마감 토글을 눌러도 화면에 변경이 늦게 반영됐습니다. 재고 캘린더에서는 한 번에 그리는 날짜 수를 줄였고, 판매·마감 캘린더에서는 토글을 누른 뒤 어떤 컴포넌트가 함께 갱신되는지 살폈습니다.</p>
         </section>
         <section>
-          <h2>재고와 판매·마감 화면을 따로 개선</h2>
-          <p>재고 캘린더에서는 동종 플랫폼의 입력 지연을 벤치마킹한 뒤 날짜 단위 윈도잉으로 화면에 필요한 구간만 렌더링했습니다. 같은 내용의 행은 메모이제이션으로 반복 렌더링을 줄였습니다.</p>
-          <p>판매·마감 캘린더에서는 테이블을 갱신할 때 발생하는 불필요한 JavaScript 연산을 제거하고, 연산과 렌더링 비용을 줄이는 대체 UI를 제안해 구현했습니다.</p>
+          <h2>재고 캘린더에서 그리는 날짜와 다시 그리는 행을 줄임</h2>
+          <p>동종 플랫폼의 입력 지연을 벤치마킹한 뒤, 현재 화면에 필요한 날짜 범위만 렌더링하는 윈도잉을 적용했습니다. 날짜 범위를 줄이는 작업과 함께 행 단위 메모이제이션을 적용해, 내용이 그대로인 행의 반복 렌더링도 줄였습니다.</p>
         </section>
         <section>
-          <h2>검증 결과</h2>
-          <p>재고 캘린더의 INP는 기본 시나리오 276 → 169ms, 최고 부하 시나리오 1,387 → 720ms로 줄었습니다. 판매·마감 캘린더는 748 → 316ms로 줄었고, 비교한 시나리오에서 스크롤 프레임 드롭도 해소했습니다. 세 수치는 모두 개발 환경의 시나리오별 비교값입니다.</p>
+          <h2>토글 하나를 눌러도 많은 컴포넌트가 함께 갱신됐다</h2>
+          <p>판매·마감 토글을 누르면 API를 호출하고 화면의 상태도 갱신해야 했습니다. 이 상태를 필요 이상으로 많은 컴포넌트가 참조하고 있어서, 판매 상태 하나가 바뀔 때 토글과 직접 관련 없는 컴포넌트도 함께 리렌더링됐습니다. 클릭이 늦게 반영되는 원인 중 하나가 이 넓은 갱신 범위였습니다.</p>
+          <p>토글 상태를 참조하는 컴포넌트의 범위를 좁혀, 상태가 바뀔 때 관련 없는 컴포넌트까지 리렌더링되는 일을 줄였습니다. 테이블 갱신 과정에서 반복되던 JavaScript 연산도 정리했고, 기존 조작에 드는 연산량을 줄일 수 있도록 대체 UI를 제안하고 구현했습니다.</p>
+        </section>
+        <section>
+          <h2>개발 환경에서 시나리오별 입력 응답 비교</h2>
+          <p>재고 캘린더의 INP는 기본 시나리오에서 276 → 169ms, 최고 부하 시나리오에서 1,387 → 720ms로 줄었습니다. 판매·마감 캘린더는 748 → 316ms로 줄었고, 비교한 시나리오에서 스크롤 프레임 드롭이 해소됐습니다. 모두 개발 환경의 시나리오별 비교 측정값입니다.</p>
         </section>
       </div>
       <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>

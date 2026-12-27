@@ -1,18 +1,20 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>김재민 | Software Engineer</title>
-  <meta name="description" content="프론트엔드 제품 개발부터 DevOps 배포·운영 개선까지, 김재민의 경력과 프로젝트를 소개합니다.">
-  <meta name="theme-color" content="#f8f9fc">
+  <title>김재민 | 제품 개발과 운영을 아우르는 Software Engineer</title>
+  <meta name="description" content="프론트엔드와 개발 플랫폼을 중심으로 제품 개발·배포·운영 과정의 병목을 개선해 왔습니다.">
+  <meta name="theme-color" content="#f6f5f2">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="김재민 | Software Engineer">
-  <meta property="og:description" content="프론트엔드 제품 개발부터 DevOps 배포·운영 개선까지, 김재민의 경력과 프로젝트를 소개합니다.">
+  <meta property="og:title" content="김재민 | 제품 개발과 운영을 아우르는 Software Engineer">
+  <meta property="og:description" content="프론트엔드와 개발 플랫폼을 중심으로 제품 개발·배포·운영 과정의 병목을 개선해 왔습니다.">
   <meta property="og:url" content="https://dev-jaemin.github.io/">
   <link rel="canonical" href="https://dev-jaemin.github.io/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=46145f7a5a">
+  <script src="/assets/reveal.js?v=0a0a8587f3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -30,11 +32,16 @@
     <section class="hero" aria-labelledby="profile-title">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">Software Engineer</p>
           <h1 id="profile-title">김재민</h1>
-          <p class="hero-intro">여기어때에서 제휴점용 <strong>재고·판매 화면</strong>을 개발했습니다. 지금은 <strong>Kubernetes 배포 환경과 사내 AI 도구</strong>를 만들고 운영합니다.</p>
-          <div class="contact-links"><a href="https://github.com/dev-jaemin">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="mailto:jay.kimjaemin@gmail.com">이메일 <span aria-hidden="true">↗</span></a></div>
+          <p class="hero-tagline">제품 개발과 운영을 아우르는 Software Engineer</p>
+          <p class="hero-intro">프론트엔드와 개발 플랫폼을 중심으로 제품 개발·배포·운영 과정의 병목을 개선해 왔습니다. 웹 성능 최적화(INP 58% 단축), 사내 AI 스킬 공유 플랫폼 개발, 멀티클라우드 K8s 배포 표준화를 경험했으며, 2년 연속 우수사원으로 선정됐습니다.</p>
+          <div class="hero-actions">
+            <a class="action-primary" href="#featured">대표 사례 보기</a>
+            <a class="action-text" href="#career">경력 보기 <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img src="/assets/developer-portrait.png" width="512" height="512" alt="" fetchpriority="high">
         </div>
         <aside class="summary" aria-labelledby="current-title">
           <h2 id="current-title">여기어때컴퍼니</h2>
@@ -47,40 +54,46 @@
     </section>
     <div class="wrap home-main">
       <section class="home-section" id="featured" aria-labelledby="featured-title">
-        <h2 class="section-heading" id="featured-title">대표 사례</h2>
+        <h2 class="section-heading" id="featured-title" data-reveal>대표 사례</h2>
         <ul class="featured-grid">
-          <li>
-            <a class="feature-card" href="/projects/calendar-performance/">
-              <p class="project-meta">프론트엔드 <span class="card-arrow" aria-hidden="true">↗</span></p>
-              <h3>숙박 제휴점 재고·판매 관리 화면 성능 최적화</h3>
-              <span class="feature-art feature-bars" aria-hidden="true"><i></i><i></i></span>
-              <p class="feature-result">748 → 316 ms</p>
-              <small>판매·마감 캘린더 INP · 개발 환경 측정</small>
-            </a>
-          </li>
-          <li>
-            <a class="feature-card" href="/projects/gitops-migration/">
-              <p class="project-meta">DevOps <span class="card-arrow" aria-hidden="true">↗</span></p>
-              <h3>Kubernetes 배포 설정 저장소 통합 및 무중단 전환</h3>
-              <span class="feature-art feature-steps" aria-hidden="true"><i></i><b></b><i></i><b></b><i></i></span>
-              <p class="feature-result">서비스 중단·Pod 재배포 없이 전환</p>
-              <small>배포 설정 이전 · 개발·스테이지·상용</small>
-            </a>
-          </li>
-          <li>
+          <li class="theme-lilac feature-primary" data-reveal>
             <a class="feature-card" href="/projects/ai-skill-platform/">
-              <p class="project-meta">풀스택 · 사내 플랫폼 <span class="card-arrow" aria-hidden="true">↗</span></p>
-              <h3>사내 AI 스킬 공유 플랫폼</h3>
-              <span class="feature-art feature-tags" aria-hidden="true"><i></i><i></i><i></i></span>
-              <p class="feature-result">회귀 테스트 1,071개</p>
-              <small>Django → FastAPI API 동작 검증</small>
+              <h3>사내 AI 스킬 공유 플랫폼(여기스킬시스템)</h3>
+              <div class="feature-impact">
+                <p class="feature-result">타인 제작 스킬 이용자 95명</p>
+                <p class="feature-context">플랫폼 전체 성과</p>
+                <p class="feature-contribution">업무별 AI 에이전트 지식과 실행 절차(스킬)를 공유하는 플랫폼의 FE/BE 개발·운영.</p>
+              </div>
+              <span class="action-text" aria-hidden="true">자세히 보기 <span>›</span></span>
+            </a>
+          </li>
+          <li class="theme-sage" data-reveal>
+            <a class="feature-card" href="/projects/multicloud-kubernetes/">
+              <h3>멀티클라우드 Kubernetes 배포 표준화</h3>
+              <div class="feature-impact">
+                <p class="feature-result">상용 워크로드 160개에 표준 Helm 차트 적용</p>
+                <p class="feature-context">팀 프로젝트 성과 · 2개월</p>
+                <p class="feature-contribution">AWS EKS의 GitOps 배포 표준을 GCP GKE까지 확장. 설정 변환·검증 Agent Skill 3종 개발.</p>
+              </div>
+              <span class="action-text" aria-hidden="true">자세히 보기 <span>›</span></span>
+            </a>
+          </li>
+          <li class="theme-peach" data-reveal>
+            <a class="feature-card" href="/projects/calendar-performance/">
+              <h3>숙박 제휴점 재고·판매 관리 화면 성능 최적화</h3>
+              <div class="feature-impact">
+                <p class="feature-result">판매·마감 캘린더 INP 748 → 316ms</p>
+                <p class="feature-context">약 58% 단축 · 개발 단계 비교 측정</p>
+                <p class="feature-contribution">판매·마감 캘린더의 JS 연산 병목 제거 및 대체 UI 구현. 스크롤 프레임 드롭 해소.</p>
+              </div>
+              <span class="action-text" aria-hidden="true">자세히 보기 <span>›</span></span>
             </a>
           </li>
         </ul>
       </section>
       <section class="home-section" id="career" aria-labelledby="career-title">
-        <h2 class="section-heading" id="career-title">경력과 프로젝트</h2>
-        <div class="work-group">
+        <h2 class="section-heading" id="career-title" data-reveal>경력과 프로젝트</h2>
+        <div class="work-group" data-reveal>
           <div>
             <h3>여기어때컴퍼니</h3>
             <p class="group-detail">DevOps Engineer · 2026.04–현재</p>
@@ -97,7 +110,7 @@
               <a class="project-row" href="/projects/gitops-migration/">
                 <strong>Kubernetes 배포 설정 저장소 통합 및 무중단 전환</strong>
                 <span class="card-arrow" aria-hidden="true">↗</span>
-                <span>이전·신규 Helm 렌더링을 전수 비교한 뒤 Argo CD 참조 경로 교체</span>
+                <span>Helm 렌더링 결과를 전수 비교해 기존 배포 상태를 유지한 채 저장소 통합</span>
               </a>
             </li>
             <li>
@@ -130,7 +143,7 @@
             </li>
           </ul>
         </div>
-        <div class="work-group">
+        <div class="work-group" data-reveal>
           <div>
             <h3>여기어때컴퍼니</h3>
             <p class="group-detail">Frontend Engineer · 2024.03–2026.03</p>
@@ -140,7 +153,7 @@
               <a class="project-row" href="/projects/calendar-performance/">
                 <strong>숙박 제휴점 재고·판매 관리 화면 성능 최적화</strong>
                 <span class="card-arrow" aria-hidden="true">↗</span>
-                <span>화면에 보이는 날짜만 렌더링하고 판매·마감 화면의 JS 연산 제거</span>
+                <span>날짜 단위 윈도잉 적용, 판매·마감 토글 시 화면 갱신 병목 개선</span>
               </a>
             </li>
             <li>
@@ -173,7 +186,7 @@
             </li>
           </ul>
         </div>
-        <div class="work-group">
+        <div class="work-group" data-reveal>
           <div>
             <h3>여기어때컴퍼니</h3>
             <p class="group-detail">개발 환경 개선</p>
@@ -188,7 +201,7 @@
             </li>
           </ul>
         </div>
-        <div class="work-group">
+        <div class="work-group" data-reveal>
           <div>
             <h3>컬리페이</h3>
             <p class="group-detail">프론트개발팀 현장실습 · 2023.09–2024.02</p>
@@ -203,7 +216,7 @@
             </li>
           </ul>
         </div>
-        <div class="work-group">
+        <div class="work-group" data-reveal>
           <div>
             <h3>사이드 프로젝트</h3>
             <p class="group-detail">고려대학교 KWEB</p>
@@ -220,7 +233,7 @@
         </div>
       </section>
       <section class="home-section" aria-labelledby="about-title">
-        <h2 class="section-heading" id="about-title">수상과 학력</h2>
+        <h2 class="section-heading" id="about-title" data-reveal>수상과 학력</h2>
         <p class="about-line">여기어때 기술총괄 Super Excellence(2025) · 기술2총괄 우수사원(2024) · 사내 해커톤 대상(2025)</p>
         <p class="about-line">고려대학교 컴퓨터학과 심화전공 · KWEB 학회장 · AWS Certified Developer – Associate</p>
       </section>

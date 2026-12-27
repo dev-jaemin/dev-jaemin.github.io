@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jenkins OS 업그레이드 및 상용 정기 작업 이관 | 김재민</title>
   <meta name="description" content="빌드·배포와 예약 실행을 유지하면서 Jenkins 실행 환경을 단계적으로 바꿨습니다.">
-  <meta name="theme-color" content="#f8f9fc">
+  <meta name="theme-color" content="#f6f5f2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Jenkins OS 업그레이드 및 상용 정기 작업 이관 | 김재민">
   <meta property="og:description" content="빌드·배포와 예약 실행을 유지하면서 Jenkins 실행 환경을 단계적으로 바꿨습니다.">
   <meta property="og:url" content="https://dev-jaemin.github.io/projects/jenkins-migration/">
   <link rel="canonical" href="https://dev-jaemin.github.io/projects/jenkins-migration/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=46145f7a5a">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -27,7 +28,7 @@
     </div>
   </header>
   <main class="wrap detail-main" id="main" tabindex="-1">
-    <article class="reading">
+    <article class="reading theme-sage">
       <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
       <header class="article-header">
         <p class="project-meta">여기어때컴퍼니</p>
@@ -44,16 +45,16 @@
       </header>
       <div class="article-content">
         <section>
-          <h2>예약 작업이 두 번 돌거나 빠지지 않도록</h2>
-          <p>기존 OS를 업그레이드하면서 빌드와 배포 파이프라인, 예약 실행 작업의 호환성을 유지해야 했습니다. 상용 작업이 양쪽에서 중복 실행되거나 전환 과정에서 빠지는 것도 관리해야 했습니다.</p>
+          <h2>OS 교체와 정기 작업 전환을 함께 관리해야 했다</h2>
+          <p>Jenkins의 실행 환경을 바꾸면서 기존 빌드·배포 파이프라인이 신규 OS와 플러그인에서 정상 동작하는지 확인해야 했습니다. 상용 정기 작업은 기존 환경과 신규 환경에서 동시에 활성화하면 중복 실행될 수 있었고, 양쪽에서 꺼져 있으면 실행이 누락될 수 있었습니다.</p>
         </section>
         <section>
-          <h2>플러그인 호환성부터 확인</h2>
-          <p>테스트 프로젝트에서 신규 OS와 Jenkins 플러그인의 호환성을 검증하고 파일시스템 이전 절차를 런북으로 정리했습니다. 개발·스테이지·상용 순으로 전환하고, 상용에서는 기존 환경과 신규 환경을 병행 운영했습니다.</p>
+          <h2>테스트 프로젝트에서 검증하고 환경별로 위험을 줄임</h2>
+          <p>테스트 프로젝트에서 신규 OS와 Jenkins 플러그인의 호환성을 확인하고 신규 환경의 플러그인을 갱신했습니다. 파일시스템 이전 방법과 작업 순서를 런북으로 정리한 뒤 개발·스테이지·상용 순으로 전환했습니다. 상용에서는 기존 환경과 신규 환경을 일정 기간 함께 운영해 개발팀이 담당 작업의 전환 일정을 조율할 수 있게 했습니다.</p>
         </section>
         <section>
-          <h2>팀별 잡 전환 조율</h2>
-          <p>각 개발팀이 담당 작업의 새 환경 활성화와 이전 환경 비활성화를 실행했습니다. 저는 전환 절차를 안내하고 작업별 진행 상태를 관리했으며, 비활성·미사용 작업을 정리하는 과정에도 참여했습니다.</p>
+          <h2>실제 작업 전환은 팀이 맡고 진행 현황은 한곳에서 관리</h2>
+          <p>각 개발팀에 신규 환경에서 담당 작업을 활성화하고 이전 환경에서는 비활성화하는 절차를 안내했습니다. 실제 작업 전환은 담당 팀이 수행했고, 저는 작업별 진행 상태를 공통 시트에서 추적했습니다. 운영팀은 여러 개발팀의 전환 상태를 한곳에서 파악할 수 있었고, 이관 과정에서 비활성·미사용 작업도 정리했습니다.</p>
         </section>
       </div>
       <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>

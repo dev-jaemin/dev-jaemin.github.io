@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kubernetes 배포 설정 저장소 통합 및 무중단 전환 | 김재민</title>
   <meta name="description" content="분산된 배포 설정을 한곳으로 모으면서 각 환경의 기존 배포 상태를 유지했습니다.">
-  <meta name="theme-color" content="#f8f9fc">
+  <meta name="theme-color" content="#f6f5f2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Kubernetes 배포 설정 저장소 통합 및 무중단 전환 | 김재민">
   <meta property="og:description" content="분산된 배포 설정을 한곳으로 모으면서 각 환경의 기존 배포 상태를 유지했습니다.">
   <meta property="og:url" content="https://dev-jaemin.github.io/projects/gitops-migration/">
   <link rel="canonical" href="https://dev-jaemin.github.io/projects/gitops-migration/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=46145f7a5a">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -27,7 +28,7 @@
     </div>
   </header>
   <main class="wrap detail-main" id="main" tabindex="-1">
-    <article class="reading">
+    <article class="reading theme-sage">
       <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
       <header class="article-header">
         <p class="project-meta">여기어때컴퍼니</p>
@@ -44,16 +45,19 @@
       </header>
       <div class="article-content">
         <section>
-          <h2>저장소 경로만 바꾸고 워크로드는 그대로</h2>
-          <p>팀별로 저장소가 나뉘어 있어 장애 대응이나 기술 지원 시 배포 설정을 여러 곳에서 확인해야 했습니다. 설정은 한곳으로 모으되, 경로 변경 때문에 정상 서비스의 Pod가 교체되면 안 됐습니다.</p>
+          <h2>분산된 설정을 모으려면 기존 배포 상태를 보존해야 했다</h2>
+          <p>배포 설정이 팀별 저장소에 나뉘어 있어 장애 대응이나 기술 지원을 할 때 담당 서비스의 설정 위치부터 확인해야 했습니다. 한곳으로 모으면 설정을 찾는 경로가 일관되고, 이후 신규 워크로드의 배포 설정을 자동으로 생성할 기반도 생겼습니다. 전환에서 지켜야 할 조건은 기존 서비스의 설정이 달라지거나 정상 동작 중인 Pod가 교체되지 않는 것이었습니다.</p>
         </section>
         <section>
-          <h2>Helm 렌더링 결과를 전수 비교</h2>
-          <p>이전·신규 설정을 각각 Helm으로 렌더링해 결과를 전수 비교하는 스크립트를 작성했습니다. 동등성을 확인한 뒤 Argo CD의 참조 경로를 바꿨고, 개발·스테이지·상용 환경에서 배포 상태가 유지되는지 확인했습니다.</p>
+          <h2>Argo CD에서 한 곳이라도 OutOfSync가 뜨면 전환 중단</h2>
+          <p>저장소 경로만 바꾸기로 했으므로, 전환 뒤에도 Argo CD가 원하는 배포 상태와 실제 클러스터 상태가 일치해야 했습니다. 대상 중 하나라도 OutOfSync가 뜨면 전환을 멈추기로 했습니다. 예상과 다른 설정이 동기화되면 Pod가 다시 배포되거나 서비스가 중단될 수 있었기 때문입니다.</p>
+          <p>각 설정을 수작업으로 비교하는 데 시간이 오래 걸리고 차이를 놓칠 수 있어, 이전·신규 설정을 각각 Helm으로 렌더링하고 생성된 매니페스트를 전수 비교하는 스크립트를 작성했습니다. 결과가 같은 것을 확인한 뒤 Argo CD가 참조하는 저장소 경로를 바꿨습니다.</p>
+          <p>개발·스테이지·상용 환경에서 서비스 중단, Pod 재배포, 배포 실패 없이 전환했습니다. 통합 저장소는 이후 팀원이 신규 워크로드 배포 설정 자동화를 구현할 때 사용했습니다.</p>
         </section>
         <section>
-          <h2>전환 직후 늘어난 Git fetch 줄이기</h2>
-          <p>통합 후에는 한 서비스의 설정 변경에도 관련 없는 Git 요청이 늘었습니다. Argo CD가 서비스별 Manifest 경로의 변경 여부를 보고 캐시를 갱신하도록 바꿨습니다. 통합 직후 늘었던 Git 요청이 줄었고, 다른 팀원이 신규 워크로드 배포 자동화를 구현할 때 이 저장소를 사용했습니다.</p>
+          <h2>통합 직후 Git 요청이 늘어 캐시 갱신 범위를 조정</h2>
+          <p>저장소를 공유하면서 한 서비스의 설정을 수정해도 관련 없는 서비스에서 Git 조회가 늘었습니다. GitLab과 Argo CD Repo Server 모두에 부하가 생겼습니다. 서비스마다 관련 매니페스트 경로가 정해져 있다는 점을 이용해, 해당 경로의 변경 여부에 따라 캐시를 갱신하도록 설정했습니다.</p>
+          <p>서비스별로 변경 여부를 확인할 범위를 좁혀, 저장소를 통합한 직후 늘어난 Git 요청을 줄였습니다.</p>
         </section>
       </div>
       <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>

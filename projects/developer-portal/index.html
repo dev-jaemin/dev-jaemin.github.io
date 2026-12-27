@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>사내 개발자 포털의 팀별 독립 개발·배포 구조 | 김재민</title>
   <meta name="description" content="팀별 기능은 독립적으로 배포하면서 포털 내비게이션과 인증 경험을 공유하도록 설계했습니다.">
-  <meta name="theme-color" content="#f8f9fc">
+  <meta name="theme-color" content="#f6f5f2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="사내 개발자 포털의 팀별 독립 개발·배포 구조 | 김재민">
   <meta property="og:description" content="팀별 기능은 독립적으로 배포하면서 포털 내비게이션과 인증 경험을 공유하도록 설계했습니다.">
   <meta property="og:url" content="https://dev-jaemin.github.io/projects/developer-portal/">
   <link rel="canonical" href="https://dev-jaemin.github.io/projects/developer-portal/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=46145f7a5a">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -27,7 +28,7 @@
     </div>
   </header>
   <main class="wrap detail-main" id="main" tabindex="-1">
-    <article class="reading">
+    <article class="reading theme-lilac">
       <a class="back-link" href="/#career"><span aria-hidden="true">←</span> 프로젝트 목록</a>
       <header class="article-header">
         <p class="project-meta">여기어때컴퍼니</p>
@@ -44,16 +45,17 @@
       </header>
       <div class="article-content">
         <section>
-          <h2>팀별 배포 일정이 다른 하나의 포털</h2>
-          <p>여러 개발 조직이 한 포털에서 기능을 제공하되, 각 팀의 개발과 출시 일정은 독립적이어야 했습니다. 내비게이션과 인증 경험의 일관성도 유지해야 했습니다.</p>
+          <h2>하나의 포털 경험을 유지하면서 팀별 배포 일정은 독립</h2>
+          <p>다른 개발 조직이 만든 기능도 사내 개발자 포털에서 제공해야 했습니다. 개발자 입장에서는 기능을 옮겨 다닐 때 공통 내비게이션과 인증 경험이 이어져야 했고, 각 기능을 운영하는 팀은 서로의 릴리스 일정을 기다리지 않고 배포할 수 있어야 했습니다.</p>
         </section>
         <section>
-          <h2>팀마다 저장소를 두고 UI와 인증만 공유</h2>
-          <p>단일 저장소와 모노레포는 릴리스 조율 부담이 있었고, 마이크로 프론트엔드는 당시 규모 대비 운영 복잡도가 높았습니다. 팀별 저장소를 분리하고, 상단·좌측 내비게이션과 인증 로직은 공통 JavaScript 패키지로 제공했습니다.</p>
+          <h2>저장소와 배포를 팀별로 두고 공통 기능은 패키지로 제공</h2>
+          <p>단일 저장소나 모노레포에서 함께 개발하면 브랜치 관리와 릴리스 조율이 필요했습니다. 마이크로 프론트엔드도 검토했지만 당시 규모에서 추가 운영 복잡도가 크다고 판단했습니다. 팀별 저장소를 분리하고, 상단·좌측 내비게이션과 인증 로직을 공통 JavaScript 패키지로 만들어 각 팀 애플리케이션에서 재사용하도록 했습니다.</p>
+          <p>두 개발팀이 공통 패키지로 포털에 합류했습니다. 각 팀은 담당 기능을 독립적으로 개발·배포하면서 공통 UI와 인증 흐름을 사용할 수 있게 됐습니다.</p>
         </section>
         <section>
-          <h2>메뉴를 바꿀 때 배포하지 않도록</h2>
-          <p>메뉴와 메뉴별 접근 권한은 관리 화면에서 바꿀 수 있는 런타임 설정으로 전환했고, 반복 메뉴 조회는 캐시로 백엔드 부하를 줄였습니다. 공통 패키지를 적용한 팀들은 개별 배포를 유지하면서 같은 포털 경험을 제공할 수 있게 됐습니다.</p>
+          <h2>메뉴 추가와 접근 범위 변경을 앱 배포에서 분리</h2>
+          <p>기존에는 메뉴나 메뉴별 접근 범위를 바꾸려면 애플리케이션 코드를 수정하고 배포해야 했습니다. 메뉴 설정을 런타임에 읽고 관리 화면에서 변경할 수 있도록 전환했습니다. 메뉴 설정 변경은 드물고 조회는 반복되므로 캐시를 적용해 같은 메뉴 정보 조회가 매번 백엔드에 전달되는 비용을 줄였습니다.</p>
         </section>
       </div>
       <p class="article-bottom"><a href="/#career">다른 프로젝트 보기 <span aria-hidden="true">→</span></a></p>
